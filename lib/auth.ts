@@ -1,6 +1,4 @@
-import crypto from 'node:crypto';
-
-const SESSION_COOKIE = 'intraweb_session';
+import crypto from 'crypto';
 
 function requiredEnv(name: 'ADMIN_USER' | 'ADMIN_PASSWORD') {
   const value = process.env[name];
@@ -25,5 +23,3 @@ export function createSessionValue() {
 
   return crypto.createHash('sha256').update(`${adminUser}:${adminPassword}`).digest('hex');
 }
-
-export const sessionCookieName = SESSION_COOKIE;
