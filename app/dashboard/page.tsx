@@ -2,8 +2,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createSessionValue, sessionCookieName } from '@/lib/auth';
 
-export default function DashboardPage() {
-  const cookieStore = cookies();
+export default async function DashboardPage() {
+  const cookieStore = await cookies();
   const sessionValue = cookieStore.get(sessionCookieName)?.value;
 
   if (!sessionValue || sessionValue !== createSessionValue()) {
